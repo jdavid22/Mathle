@@ -4,7 +4,7 @@
  * The daily equation against a 60-second clock. One attempt per day:
  *  - The timer starts on the first keystroke and is wall-clock based, so a
  *    refresh resumes with the correct time left (it can't be reset).
- *  - Six guesses, same green/yellow/grey feedback as the main game.
+ *  - Six guesses, same green/yellow/gray feedback as the main game.
  *  - Every WRONG calculation counts as a guess: a non-balancing equation (e.g.
  *    10 x 12 = 119) is recorded as a red, un-graded row instead of a free reject.
  *  - Under 10s left, the screen edge flashes red.

@@ -3,7 +3,7 @@
  *
  * Owns every DOM read/write. It never mutates game state — the controller
  * (Game) hands it state and the renderer reflects it: the board of tiles, the
- * live possibility meter, the on-screen keypad colouring, toasts and modals.
+ * live possibility meter, the on-screen keypad coloring, toasts and modals.
  */
 class UIRenderer {
   constructor() {
@@ -57,7 +57,7 @@ class UIRenderer {
     return t;
   }
 
-  // A graded field: cells (with BLANK tokens) + per-cell colour + optional hint.
+  // A graded field: cells (with BLANK tokens) + per-cell color + optional hint.
   _field(cells, states, hint, reveal) {
     const wrap = document.createElement('div');
     wrap.className = 'operand-wrap';
@@ -140,7 +140,7 @@ class UIRenderer {
         const justRevealed = row === game.guesses.length - 1 && game.justSubmitted;
         if (guess.invalid) {
           // Hardcore mode: a wrong calculation counts as a guess but earns no
-          // colour grading — the whole row shows red.
+          // color grading — the whole row shows red.
           const red = (n, w) => this._field(padCells(n, w), new Array(w).fill('invalid'), null, justRevealed);
           eq.appendChild(red(guess.a, 2));
           eq.appendChild(this._makeTile(guess.op, 'invalid', true));
@@ -207,16 +207,16 @@ class UIRenderer {
 
   // ---- Keypad ------------------------------------------------------------
 
-  // Colour each key with the conventional keyboard meaning:
+  // Color each key with the conventional keyboard meaning:
   //   green  = you've placed this digit correctly somewhere
   //   yellow = this digit is in the hidden answer, but not yet placed
-  //   grey   = this digit is NOT in the answer anywhere
+  //   gray   = this digit is NOT in the answer anywhere
   //
   // Tiles are graded per field (per operand / the result), so a digit can be
-  // grey on a tile yet still live in another field. The keyboard therefore can't
-  // just echo the best tile colour — that would grey out digits that are really
+  // gray on a tile yet still live in another field. The keyboard therefore can't
+  // just echo the best tile color — that would gray out digits that are really
   // in the answer. Instead we judge membership against the whole hidden answer,
-  // and only colour digits the player has actually tried.
+  // and only color digits the player has actually tried.
   updateKeyboard(game) {
     const guessed = new Set(); // digits the player has entered
     const greens = new Set();  // digits placed correctly in some field
@@ -248,7 +248,7 @@ class UIRenderer {
       const key = btn.dataset.key;
       btn.classList.remove('correct', 'present', 'absent');
       if (/^[0-9]$/.test(key)) {
-        if (!guessed.has(key)) return; // only colour digits actually tried
+        if (!guessed.has(key)) return; // only color digits actually tried
         btn.classList.add(
           greens.has(key) ? 'correct' : answerDigits.has(key) ? 'present' : 'absent'
         );

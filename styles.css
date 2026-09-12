@@ -433,7 +433,7 @@ body {
 .tile.blank.correct { background: var(--correct); border-color: var(--correct); border-style: solid; }
 .tile.blank.present { background: var(--present); border-color: var(--present); border-style: solid; }
 /* An absent blank means "not blank here — a digit belongs in this slot", so it
-   reads as a solid grey tile (like any absent digit), not an empty outline. */
+   reads as a solid gray tile (like any absent digit), not an empty outline. */
 .tile.blank.absent  { background: var(--absent); border-color: var(--absent); border-style: solid; }
 
 /* Static "=" separator between the second operand and the result. */
@@ -579,7 +579,7 @@ body {
 /* ============================================================
    Halloween theme (Oct 26–31, or ?theme=halloween)
    Everything gates behind body.halloween so the base game is untouched.
-   Feedback colours stay legible: correct is still green; only "present"
+   Feedback colors stay legible: correct is still green; only "present"
    shifts yellow -> orange, and the accent goes pumpkin/purple.
    ============================================================ */
 body.halloween {
